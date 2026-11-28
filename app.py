@@ -12,7 +12,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         secret = os.environ.get("APP_SECRET", "")
         body = "\n".join([
-            f"ployz preview test (greeting branch), commit {os.environ.get('COMMIT', 'unknown')}",
+            f"ployz preview test (greeting branch, second push), commit {os.environ.get('COMMIT', 'unknown')}",
             f"APP_SECRET: {'set, ' + str(len(secret)) + ' characters' if secret else 'not set'}",
             f"postgres: {db()}",
         ]) + "\n"
